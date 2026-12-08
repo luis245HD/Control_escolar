@@ -189,7 +189,7 @@ El repositorio ya está configurado para publicarse en **Render** en un solo ser
    - **Runtime**: `Node`
    - **Build Command**:
      ```bash
-     npm --prefix frontend install && npm --prefix frontend run build && npm --prefix Control_Escolar install
+     npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix Control_Escolar install
      ```
    - **Start Command**:
      ```bash

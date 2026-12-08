@@ -3,7 +3,7 @@ services:
     name: educontrol
     runtime: node
     plan: free
-    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && npm --prefix Control_Escolar install
+    buildCommand: npm --prefix frontend install --include=dev && npm --prefix frontend run build && npm --prefix Control_Escolar install
     startCommand: npm --prefix Control_Escolar start
     healthCheckPath: /api/health
     envVars:
