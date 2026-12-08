@@ -1,0 +1,15 @@
+services:
+  - type: web
+    name: educontrol
+    runtime: node
+    plan: free
+    buildCommand: npm --prefix frontend install && npm --prefix frontend run build && npm --prefix Control_Escolar install
+    startCommand: npm --prefix Control_Escolar start
+    healthCheckPath: /api/health
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGO_URI
+        sync: false
+      - key: JWT_SECRET
+        generateValue: true

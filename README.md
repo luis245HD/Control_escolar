@@ -175,3 +175,28 @@ Todas las rutas (excepto `POST /api/auth/login`) requieren cabecera `Authorizati
 - `/api/asistencias` — `GET`, `POST`, `GET /:id`, `PUT /:id`, `DELETE /:id`
 - `/api/calificaciones` — `GET`, `POST`, `GET /:id`, `PUT /:id`, `DELETE /:id`
 - `/api/usuarios` — `GET`, `POST`, `GET /:id`, `PUT /:id`, `DELETE /:id` *(solo `admin`)*
+
+
+---
+
+## Despliegue en Render
+
+El repositorio ya está configurado para publicarse en **Render** en un solo servicio web (Express sirve tanto `/api` como la compilación `frontend/dist/`) e incluye [`render.yaml`](./render.yaml) y soporte de proxy (`trust proxy`).
+
+1. En **MongoDB Atlas → Network Access → Add IP Address**, autoriza las IPs de salida de tu servicio de Render (o `0.0.0.0/0` para entornos de práctica académica).
+2. Entra a [render.com](https://render.com), pulsa **New + → Web Service** (o **Blueprint** para leer `render.yaml` automáticamente) y conecta el repositorio `luis245HD/Control_escolar`.
+3. Si eliges **Web Service** manual, usa esta configuración:
+   - **Runtime**: `Node`
+   - **Build Command**:
+     ```bash
+     npm --prefix frontend install && npm --prefix frontend run build && npm --prefix Control_Escolar install
+     ```
+   - **Start Command**:
+     ```bash
+     npm --prefix Control_Escolar start
+     ```
+4. En **Environment Variables** agrega:
+   - `MONGO_URI` = tu cadena de conexión de MongoDB Atlas.
+   - `JWT_SECRET` = una cadena aleatoria segura de mínimo 16 caracteres.
+   - `NODE_ENV` = `production`
+5. Pulsa **Deploy Web Service**. Al terminar, la URL `https://<tu-servicio>.onrender.com` abrirá directamente EduControl conectado a Atlas.
